@@ -1,0 +1,31 @@
+<div class="min-h-screen w-full bg-[#27262c] flex flex-col justify-center relative overflow-hidden">
+  <!-- Circle Left -->
+  <div class="absolute left-0 w-[25vw] hidden xl:block">
+    <img alt="circle-left" src="icon/circleLeft.svg"/>
+  </div>
+  <!-- Stripes Right -->
+  <div class="absolute right-0 hidden xl:block top-0">
+    <img alt="stripes-right" src="icon/stripesRight.svg"/>
+  </div>
+  <!-- Triangles Right -->
+  <div class="absolute bottom-0 right-0 hidden xl:block">
+    <img alt="triangles-right" src="icon/trinaglesRight.svg"/>
+  </div>
+  <!-- Content -->
+  <div class="h-full flex items-center justify-center w-full">
+    <div class="text-center text-white">
+      <h1 class="text-6xl font-light mb-4">404</h1>
+      <p class="text-2xl mb-8">Page Not Found</p>
+      <p class="text-lg mb-8">The page you are looking for doesn't exist or has been moved.</p>
+      <div class="flex justify-center gap-4">
+        <button
+          (click)="goBack()"
+          class="bg-[#4747ff] hover:bg-[#3535ff] text-white rounded py-2.5 px-6 lowercase transition-colors duration-300"
+        >
+          Back
+        </button>
+
+      </div>
+    </div>
+  </div>
+</div>

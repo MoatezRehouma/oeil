@@ -1,0 +1,42 @@
+export const ROUTES = {
+    ROOT: '',
+    AUTH: {
+        ROOT: 'authentication',
+        LOGIN: 'login',
+        REGISTER: 'authentication/register',
+    },
+    ADMIN: {
+        ROOT: 'admin',
+        PROJECT: 'project',
+        MAP_CREATE: 'sites/:siteId/maps/create',
+        MAP_UPDATE: 'sites/:siteId/maps/edit',
+        MAP_PROJECTION: 'sites/maps/:mapId/projection',
+        MAP_ZONE_IN_OUT: 'sites/maps/zone/:mapId/projection',
+        MAP: 'sites/:siteId/map',
+        MAP_LIST: 'sites/:siteId/maps',
+        SITE: 'project/:projectId/sites',
+        SITE_FULL: 'admin/project/:projectId/sites',
+        PROJECT_FULL: 'admin/project',
+        MAP_CREATE_FULL: 'admin/sites/:siteId/maps/create',
+        MAP_UPDATE_FULL: 'admin/sites/:siteId/maps/edit',
+        MAP_LIST_FULL: 'admin/project/:projectId/sites/:siteId/maps',
+        MAP_PROJECTION_FULL: 'admin/project/:projectId/sites/:siteId/maps/:mapId/projection',
+        WATCH: 'admin/project/:projectId/sites/:siteId/maps/:mapId/watch',
+        HEATMAP: 'admin/project/:projectId/sites/:siteId/maps/:mapId/heatmap',
+        MAP_ZONE_IN_OUT_FULL: 'admin/sites/maps/zone/:mapId/projection',
+        SHELVES: 'admin/project/:projectId/sites/:siteId/maps/:mapId/shelves',
+        SHELVES_CREATE: 'admin/project/:projectId/sites/:siteId/maps/:mapId/shelves/create',
+        SHELVES_UPDATE: 'admin/project/:projectId/sites/:siteId/maps/:mapId/shelves/:shelfId/edit',
+    },
+    SUPER_ADMIN: {
+        ROOT: 'super-admin',
+        USER: 'users',
+        USER_FULL: 'super-admin/user',
+    },
+    AGENT: {
+        ROOT: 'agent',
+    },
+    ERROR: {
+        NOT_FOUND: '**',
+    },
+};

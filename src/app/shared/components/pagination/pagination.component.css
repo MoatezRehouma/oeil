@@ -1,0 +1,7 @@
+:host {
+  display: block;
+}
+
+button[disabled] {
+  @apply opacity-50 cursor-not-allowed;
+}

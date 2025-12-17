@@ -1,0 +1,49 @@
+.notifications {
+    max-height: 350px;
+    overflow-y: auto;
+
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+}
+
+:host {
+
+    display: block;
+    min-height: 100vh;
+}
+
+/* Scrollbar (inchangé) */
+.notifications::-webkit-scrollbar {
+    width: 6px;
+}
+.notifications::-webkit-scrollbar-track {
+    background: #374151;
+    border-radius: 4px;
+}
+.notifications::-webkit-scrollbar-thumb {
+
+    border-radius: 4px;
+}
+.notifications::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+}
+
+/* MODIF: Styles pour boutons par caméra */
+.camera-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.camera-controls button {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.camera-controls button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

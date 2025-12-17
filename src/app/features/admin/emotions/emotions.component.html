@@ -1,0 +1,88 @@
+<div class="min-h-screen p-4 sm:p-6">
+  <app-breadcrumb [path]="breadcrumbPath" [showBack]="true" class="mb-8"></app-breadcrumb>
+
+  <ng-container>
+    <div
+      class="flex flex-col items-center justify-center space-y-6 animate-fadeIn"
+    >
+      <div class="flex items-center space-x-3 mb-2">
+        <i class="fa-solid fa-camera text-blue-400 text-2xl"></i>
+        <h1 class="text-3xl font-bold text-center">
+          Real-Time Emotion Detection
+        </h1>
+      </div>
+
+      <div
+        class="relative rounded-2xl overflow-hidden shadow-2xl border border-gray-700/50"
+      >
+        <video
+          #video
+          class="rounded-2xl"
+          autoplay
+          playsinline
+          width="640"
+          height="480"
+        ></video>
+
+        <div
+          class="absolute bottom-4 right-4 bg-black/50 px-4 py-2 rounded-full text-lg font-semibold flex items-center space-x-2"
+        >
+          <i class="fa-solid fa-stopwatch text-white"></i>
+          <span>{{ timer }} s</span>
+        </div>
+      </div>
+
+      <div class="flex space-x-6 mt-6">
+        <!-- Start / Restart -->
+        <button
+          *ngIf="!isRunning"
+          (click)="startCamera()"
+          class="flex items-center space-x-2 px-8 py-3 bg-emerald-600 rounded-full text-lg font-semibold hover:bg-emerald-700 active:scale-95 transition-all shadow-lg"
+        >
+          <i class="fa-solid fa-play text-white"></i>
+          <span>Start</span>
+        </button>
+
+        <!-- Stop -->
+        <button
+          *ngIf="isRunning"
+          (click)="stopCamera()"
+          class="flex items-center space-x-2 px-8 py-3 bg-rose-600 rounded-full text-lg font-semibold hover:bg-rose-700 active:scale-95 transition-all shadow-lg"
+        >
+          <i class="fa-solid fa-stop text-white"></i>
+          <span>Stop</span>
+        </button>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container>
+    <div class="flex flex-col items-center space-y-8 animate-fadeIn mt-5">
+      <div class="flex items-center space-x-3 mb-2">
+        <i class="fa-solid fa-chart-line text-emerald-400 text-2xl"></i>
+        <h2 class="text-3xl font-bold text-center">Emotion Analysis Results</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-6xl">
+        <div
+          class="bg-gray-800/60 rounded-2xl shadow-lg p-4 backdrop-blur-sm hover:scale-[1.02] transition-transform duration-300"
+        >
+          <app-line-chart [emotionsData]="emotionsData"></app-line-chart>
+        </div>
+        <div
+          class="bg-gray-800/60 rounded-2xl shadow-lg p-4 backdrop-blur-sm hover:scale-[1.02] transition-transform duration-300"
+        >
+          <app-pie-chart [emotionsData]="emotionsData"></app-pie-chart>
+        </div>
+      </div>
+
+      <button
+        (click)="reset()"
+        class="flex items-center space-x-2 px-8 py-3 bg-green-600 rounded-full text-lg font-semibold hover:bg-green-700 active:scale-95 transition-all shadow-lg"
+      >
+        <i class="fa-solid fa-rotate-left text-white text-lg"></i>
+        <span>Restart Analysis</span>
+      </button>
+    </div>
+  </ng-container>
+</div>

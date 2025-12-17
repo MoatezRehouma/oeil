@@ -1,0 +1,56 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.spinner {
+  display: inline-block;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.map-preview {
+  width: 120px;
+  height: 120px;
+  border: 1px solid #4a4a4a;
+  border-radius: 8px;
+}
+
+.point {
+  transition: transform 0.2s ease;
+}
+
+.point:hover {
+  transform: scale(1.5);
+}
+
+.map-line {
+  transition: stroke-opacity 0.2s ease;
+}
+
+.map-line:hover {
+  stroke-opacity: 0.8;
+}

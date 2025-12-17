@@ -1,0 +1,141 @@
+<div class="min-h-screen  p-4 sm:p-6">
+    <app-breadcrumb [path]="breadcrumbPath" [showBack]="true" class="mb-6"></app-breadcrumb>
+    <div class=" rounded-xl p-6 shadow-lg w-full max-w-6xl mx-auto">
+        <h2 class="text-2xl font-semibold text-[#363636] mb-6">Create Shelves </h2>
+
+        <!-- Step Indicator -->
+        <div class="mb-4 flex justify-center space-x-4">
+            <span class="px-4 py-2 rounded-full text-sm font-medium {{ currentStep === 'create' ? 'bg-[#00762b] text-white' : 'text-[#363636] border bg-[#eeeeee] border-[#00762b]' }}">Step 1: Create Shelf</span>
+            <span class="px-4 py-2 rounded-full text-sm font-medium {{ currentStep === 'assign' ? 'bg-[#00762b] text-white' : ' text-[#363636] border bg-[#eeeeee] border-[#00762b]' }}">Step 2: Assign Points</span>
+        </div>
+
+        <!-- Step 1: Create Shelf Metadata -->
+        <div *ngIf="currentStep === 'create'">
+            <!-- Nom + Description -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div>
+                    <label class="block text-sm font-medium text-[#363636] mb-1">Shelf Name</label>
+                    <input [(ngModel)]="shelfName" type="text" placeholder="Shelf Name"
+                           class="w-full border bg-[#eeeeee] border-[#00762b] text-[#363636]  rounded-lg py-2 px-3 "
+                           required/>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-[#363636] mb-1">Description</label>
+                    <input [(ngModel)]="shelfDescription" type="text" placeholder="Optional Description"
+                           class="w-full border bg-[#eeeeee] border-[#00762b] text-[#363636]  rounded-lg py-2 px-3 "/>
+                </div>
+            </div>
+            <div class="flex flex-col space-y-2">  <!-- Wrap pour stack boutons si skip dispo -->
+                <div class="flex justify-end">
+                    <button (click)="addShelf()" [disabled]="!shelfName.trim()"
+                            class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-lg">
+                        Add Shelf & Next
+                    </button>
+                </div>
+
+                <!-- Nouveau : Bouton Skip si pending shelves existants -->
+                <div *ngIf="pendingShelves.length > 0" class="flex justify-center">
+                    <button (click)="goToStep2()"
+                            class="border bg-[#eeeeee] border-[#00762b] hover:bg-[#00762b] text-[#363636] py-2 px-4 rounded-lg text-sm">
+                        Or go to Step 2 ({{ pendingShelves.length }} shelves pending)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Assign Points to Shelves -->
+        <div *ngIf="currentStep === 'assign'">
+            <!-- Liste des Pending Shelves -->
+            <div class="mb-6">
+                <label class="block text-sm font-medium text-[#363636] mb-2">Select Shelf to Assign Points</label>
+                <div class="space-y-2 max-h-40 overflow-y-auto">
+                    <div *ngFor="let shelf of pendingShelves"
+                         [ngClass]="{'bg-[#00762b]': shelf === selectedPendingShelf}"
+                         class="p-3 border  border-[#00762b] text-[#363636] rounded-lg cursor-pointer hover:bg-[#00762b]"
+                         (click)="selectShelfForPoints(shelf)">
+                        <strong>{{ shelf.name }}</strong> - {{ shelf.description || 'No desc' }}
+                        <span class="text-xs text-gray-400 ml-2">({{ Object.keys(shelf.cameraPoints).length }} cameras assigned)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Si shelf sélectionné : Sélecteur Caméra + Vidéo/Canvas -->
+            <div *ngIf="selectedPendingShelf">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-[#363636] mb-2">Select Camera
+                        for {{ selectedPendingShelf.name }}</label>
+
+                    <!-- Nouveau : Message si aucune caméra filtrée -->
+                    <div *ngIf="filteredCamerasCount === 0" class="text-yellow-400 text-sm mb-2">
+                        No cameras with 'near_shelves' functionality available. Please check map configuration.
+                    </div>
+
+                    <select [(ngModel)]="selectedCameraId" (change)="onCameraSelect(selectedCameraId!)"
+                            class="w-full  border bg-[#eeeeee] border-[#00762b] text-[#363636] rounded-lg py-2 px-3 "
+                            [disabled]="filteredCamerasCount === 0">
+                        <option [ngValue]="null">-- Choose Camera --</option>
+                        <option *ngFor="let camera of cameras" [ngValue]="camera.id">{{ camera.name }}</option>
+                    </select>
+
+                    <!-- Optionnel : Compteur en bas du select -->
+                    <p *ngIf="filteredCamerasCount > 0" class="text-xs text-[#363636] mt-1">
+                        {{ filteredCamerasCount }} compatible camera(s) available
+                    </p>
+                </div>
+
+                <!-- Flux vidéo + Canvas -->
+                <div class="relative w-full rounded-lg overflow-hidden bg-gray-700 mb-4">
+                    <img
+                        #staticImageRef
+                        [src]="frameBase64 ? 'data:image/jpeg;base64,' + frameBase64 : ''"
+                        id="image"
+                        alt="Static camera frame"
+                        (load)="onStaticImageLoad()"
+                        [class.hidden]="isLoadingImage"
+                    >
+                    <div *ngIf="isLoadingNewImage"
+                         class="absolute top-0 left-0 w-full h-full flex justify-center items-center bg-gray-700 bg-opacity-50">
+                        <div class="animate-spin rounded-full h-10 w-10 border-t-4 border-blue-500"></div>
+                        <!-- Spinner -->
+                    </div>
+                    <canvas #canvasElement (click)="onCanvasClick($event)"
+                            class="absolute top-0 left-0 cursor-crosshair w-full h-full"></canvas>
+                </div>
+
+                <!-- Undo Button -->
+                <div class="flex justify-start mb-4">
+                    <button *ngIf="selectedCameraId" (click)="undoLastPoint()"
+                            [disabled]="!selectedCameraId || (shelfPointsByCamera[selectedCameraId || 0]?.length || 0) === 0"
+                            class="bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded-lg flex items-center disabled:opacity-50">
+                        Undo Last Point
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation dans Step 2 -->
+            <div class="flex justify-between mb-6">
+                <button (click)="previousStep()" class="bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded-lg">
+                    Previous
+                </button>
+                <button (click)="nextShelf()" [disabled]="!selectedPendingShelf"
+                        class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-lg">Next Shelf
+                </button>
+            </div>
+        </div>
+
+        <!-- Global Submit (toujours visible en Step 2) -->
+        <div *ngIf="currentStep === 'assign'" class="mt-6 flex justify-end">
+            <button (click)="submitAllShelves()" [disabled]="isSaving || pendingShelves.length === 0"
+                    class="bg-green-500 hover:bg-green-600 text-white font-medium py-2 px-4 rounded-lg flex items-center">
+                <span>Submit All Shelves</span>
+                <div *ngIf="isSaving"
+                     class="animate-spin ml-2 rounded-full h-5 w-5 border-2 border-white border-t-transparent"></div>
+            </button>
+        </div>
+
+        <!-- Liste Summary (optionnel, pour debug) -->
+        <div *ngIf="currentStep === 'assign'" class="mt-4 text-sm text-gray-400">
+            <p>Pending Shelves: {{ pendingShelves.length }} | Selected: {{ selectedPendingShelf?.name || 'None' }}</p>
+        </div>
+    </div>
+</div>

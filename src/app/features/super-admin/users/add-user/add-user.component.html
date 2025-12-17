@@ -1,0 +1,370 @@
+<div class="min-h-screen bg-gray-900 flex items-center justify-center p-4 sm:p-6">
+  <div class="w-full  bg-gray-800 rounded-2xl shadow-xl p-8 transform transition-all duration-300 hover:shadow-2xl">
+    <h2 class="text-3xl font-bold text-white mb-2">Create New Admin</h2>
+    <p class="text-gray-400 text-sm mb-8">Fill in the details to add a new admin user and their project information.</p>
+
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="space-y-6">
+      <!-- Error Message -->
+      <div *ngIf="errorMessage" class="bg-red-500/10 border border-red-500 text-red-500 p-4 rounded-lg text-sm animate-fade-in">
+        {{ errorMessage }}
+      </div>
+
+      <!-- Personal Information -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="relative">
+          <label for="firstName" class="text-sm font-medium text-gray-300 mb-2 block">First Name</label>
+          <input
+            id="firstName"
+            formControlName="firstName"
+            type="text"
+            class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all duration-200"
+            [ngClass]="{'border-red-500': userForm.get('firstName')?.invalid && userForm.get('firstName')?.touched}"
+            placeholder="Enter first name"
+            aria-required="true"
+            aria-describedby="firstNameError"
+          />
+          <svg *ngIf="userForm.get('firstName')?.valid && userForm.get('firstName')?.touched" class="absolute right-3 top-10 transform -translate-y-1/2 h-5 w-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <div
+            id="firstNameError"
+            *ngIf="userForm.get('firstName')?.invalid && userForm.get('firstName')?.touched"
+            class="text-red-500 text-xs mt-1.5 animate-fade-in"
+          >
+            <span *ngIf="userForm.get('firstName')?.errors?.['required']">First name is required</span>
+            <span *ngIf="userForm.get('firstName')?.errors?.['maxlength']">First name must not exceed 50 characters</span>
+          </div>
+        </div>
+
+        <div class="relative">
+          <label for="lastName" class="text-sm font-medium text-gray-300 mb-2 block">Last Name</label>
+          <input
+            id="lastName"
+            formControlName="lastName"
+            type="text"
+            class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all duration-200"
+            [ngClass]="{'border-red-500': userForm.get('lastName')?.invalid && userForm.get('lastName')?.touched}"
+            placeholder="Enter last name"
+            aria-required="true"
+            aria-describedby="lastNameError"
+          />
+          <svg *ngIf="userForm.get('lastName')?.valid && userForm.get('lastName')?.touched" class="absolute right-3 top-10 transform -translate-y-1/2 h-5 w-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <div
+            id="lastNameError"
+            *ngIf="userForm.get('lastName')?.invalid && userForm.get('lastName')?.touched"
+            class="text-red-500 text-xs mt-1.5 animate-fade-in"
+          >
+            <span *ngIf="userForm.get('lastName')?.errors?.['required']">Last name is required</span>
+            <span *ngIf="userForm.get('lastName')?.errors?.['maxlength']">Last name must not exceed 50 characters</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="relative">
+          <label for="birthDate" class="text-sm font-medium text-gray-300 mb-2 block">Birth Date</label>
+          <input
+            id="birthDate"
+            formControlName="birthDate"
+            type="date"
+            class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all duration-200"
+            [ngClass]="{'border-red-500': userForm.get('birthDate')?.invalid && userForm.get('birthDate')?.touched}"
+            aria-required="true"
+            aria-describedby="birthDateError"
+          />
+          <svg *ngIf="userForm.get('birthDate')?.valid && userForm.get('birthDate')?.touched" class="absolute right-3 top-10 transform -translate-y-1/2 h-5 w-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <div
+            id="birthDateError"
+            *ngIf="userForm.get('birthDate')?.invalid && userForm.get('birthDate')?.touched"
+            class="text-red-500 text-xs mt-1.5 animate-fade-in"
+          >
+            Birth date is required
+          </div>
+        </div>
+
+        <div class="relative">
+          <label for="vaultKey" class="text-sm font-medium text-gray-300 mb-2 block">Vault Key</label>
+          <input
+            id="vaultKey"
+            formControlName="vaultKey"
+            type="text"
+            class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all duration-200"
+            [ngClass]="{'border-red-500': userForm.get('vaultKey')?.invalid && userForm.get('vaultKey')?.touched}"
+            placeholder="Enter vault key"
+            aria-required="true"
+            aria-describedby="vaultKeyError"
+          />
+          <svg *ngIf="userForm.get('vaultKey')?.valid && userForm.get('vaultKey')?.touched" class="absolute right-3 top-10 transform -translate-y-1/2 h-5 w-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <div
+            id="vaultKeyError"
+            *ngIf="userForm.get('vaultKey')?.invalid && userForm.get('vaultKey')?.touched"
+            class="text-red-500 text-xs mt-1.5 animate-fade-in"
+          >
+            Vault key is required
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="relative">
+          <label for="email" class="text-sm font-medium text-gray-300 mb-2 block">Email</label>
+          <input
+            id="email"
+            formControlName="email"
+            type="email"
+            class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all duration-200"
+            [ngClass]="{'border-red-500': userForm.get('email')?.invalid && userForm.get('email')?.touched}"
+            placeholder="Enter email address"
+            aria-required="true"
+            aria-describedby="emailError"
+          />
+          <svg *ngIf="userForm.get('email')?.valid && userForm.get('email')?.touched" class="absolute right-3 top-10 transform -translate-y-1/2 h-5 w-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <div
+            id="emailError"
+            *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched"
+            class="text-red-500 text-xs mt-1.5 animate-fade-in"
+          >
+            <span *ngIf="userForm.get('email')?.errors?.['required']">Email is required</span>
+            <span *ngIf="userForm.get('email')?.errors?.['email']">Invalid email format</span>
+          </div>
+        </div>
+
+        <div class="relative">
+          <label for="password" class="text-sm font-medium text-gray-300 mb-2 block">Password</label>
+          <input
+            id="password"
+            formControlName="password"
+            type="password"
+            class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all duration-200"
+            [ngClass]="{'border-red-500': userForm.get('password')?.invalid && userForm.get('password')?.touched}"
+            placeholder="Enter password"
+            aria-required="true"
+            aria-describedby="passwordError"
+          />
+          <svg *ngIf="userForm.get('password')?.valid && userForm.get('password')?.touched" class="absolute right-3 top-10 transform -translate-y-1/2 h-5 w-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <div
+            id="passwordError"
+            *ngIf="userForm.get('password')?.invalid && userForm.get('password')?.touched"
+            class="text-red-500 text-xs mt-1.5 animate-fade-in"
+          >
+            <span *ngIf="userForm.get('password')?.errors?.['required']">Password is required</span>
+            <span *ngIf="userForm.get('password')?.errors?.['minlength']">Password must be at least 8 characters</span>
+            <span *ngIf="userForm.get('password')?.errors?.['pattern']">Password must contain at least one uppercase letter, one lowercase letter, one digit, and one special character</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project Information -->
+      <div class="border-t border-gray-700 pt-6">
+        <h3 class="text-lg font-semibold text-white mb-4">Project Information</h3>
+        <div class="relative">
+          <label for="name" class="text-sm font-medium text-gray-300 mb-2 block">Project Name</label>
+          <input
+            id="name"
+            formControlName="name"
+            type="text"
+            class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all duration-200"
+            [ngClass]="{'border-red-500': userForm.get('name')?.invalid && userForm.get('name')?.touched}"
+            placeholder="Enter project name"
+            aria-required="true"
+            aria-describedby="nameError"
+          />
+          <svg *ngIf="userForm.get('name')?.valid && userForm.get('name')?.touched" class="absolute right-3 top-10 transform -translate-y-1/2 h-5 w-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <div
+            id="nameError"
+            *ngIf="userForm.get('name')?.invalid && userForm.get('name')?.touched"
+            class="text-red-500 text-xs mt-1.5 animate-fade-in"
+          >
+            Project name is required
+          </div>
+        </div>
+
+        <div class="relative mt-6">
+          <label for="description" class="text-sm font-medium text-gray-300 mb-2 block">Project Description</label>
+          <textarea
+            id="description"
+            formControlName="description"
+            class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all duration-200 resize-vertical min-h-[100px]"
+            [ngClass]="{'border-red-500': userForm.get('description')?.invalid && userForm.get('description')?.touched}"
+            placeholder="Enter project description"
+            aria-required="true"
+            aria-describedby="descriptionError"
+          ></textarea>
+          <div
+            id="descriptionError"
+            *ngIf="userForm.get('description')?.invalid && userForm.get('description')?.touched"
+            class="text-red-500 text-xs mt-1.5 animate-fade-in"
+          >
+            Project description is required
+          </div>
+        </div>
+      </div>
+
+      <!-- Address Information -->
+      <div class="border-t border-gray-700 pt-6">
+        <h3 class="text-lg font-semibold text-white mb-4">Address Information</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="relative">
+            <label for="addressStreet" class="text-sm font-medium text-gray-300 mb-2 block">Street Address</label>
+            <input
+              id="addressStreet"
+              formControlName="addressStreet"
+              type="text"
+              class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all duration-200"
+              [ngClass]="{'border-red-500': userForm.get('addressStreet')?.invalid && userForm.get('addressStreet')?.touched}"
+              placeholder="Enter street address"
+              aria-required="true"
+              aria-describedby="addressStreetError"
+            />
+            <svg *ngIf="userForm.get('addressStreet')?.valid && userForm.get('addressStreet')?.touched" class="absolute right-3 top-10 transform -translate-y-1/2 h-5 w-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <div
+              id="addressStreetError"
+              *ngIf="userForm.get('addressStreet')?.invalid && userForm.get('addressStreet')?.touched"
+              class="text-red-500 text-xs mt-1.5 animate-fade-in"
+            >
+              <span *ngIf="userForm.get('addressStreet')?.errors?.['required']">Street address is required</span>
+              <span *ngIf="userForm.get('addressStreet')?.errors?.['maxlength']">Street address must not exceed 100 characters</span>
+            </div>
+          </div>
+
+          <div class="relative">
+            <label for="addressCity" class="text-sm font-medium text-gray-300 mb-2 block">City</label>
+            <input
+              id="addressCity"
+              formControlName="addressCity"
+              type="text"
+              class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all duration-200"
+              [ngClass]="{'border-red-500': userForm.get('addressCity')?.invalid && userForm.get('addressCity')?.touched}"
+              placeholder="Enter city"
+              aria-required="true"
+              aria-describedby="addressCityError"
+            />
+            <svg *ngIf="userForm.get('addressCity')?.valid && userForm.get('addressCity')?.touched" class="absolute right-3 top-10 transform -translate-y-1/2 h-5 w-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <div
+              id="addressCityError"
+              *ngIf="userForm.get('addressCity')?.invalid && userForm.get('addressCity')?.touched"
+              class="text-red-500 text-xs mt-1.5 animate-fade-in"
+            >
+              <span *ngIf="userForm.get('addressCity')?.errors?.['required']">City is required</span>
+              <span *ngIf="userForm.get('addressCity')?.errors?.['maxlength']">City must not exceed 50 characters</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-6">
+          <div class="relative">
+            <label for="addressState" class="text-sm font-medium text-gray-300 mb-2 block">State</label>
+            <input
+              id="addressState"
+              formControlName="addressState"
+              type="text"
+              class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all duration-200"
+              [ngClass]="{'border-red-500': userForm.get('addressState')?.invalid && userForm.get('addressState')?.touched}"
+              placeholder="Enter state"
+              aria-required="true"
+              aria-describedby="addressStateError"
+            />
+            <svg *ngIf="userForm.get('addressState')?.valid && userForm.get('addressState')?.touched" class="absolute right-3 top-10 transform -translate-y-1/2 h-5 w-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <div
+              id="addressStateError"
+              *ngIf="userForm.get('addressState')?.invalid && userForm.get('addressState')?.touched"
+              class="text-red-500 text-xs mt-1.5 animate-fade-in"
+            >
+              <span *ngIf="userForm.get('addressState')?.errors?.['required']">State is required</span>
+              <span *ngIf="userForm.get('addressState')?.errors?.['maxlength']">State must not exceed 50 characters</span>
+            </div>
+          </div>
+
+          <div class="relative">
+            <label for="addressPostalCode" class="text-sm font-medium text-gray-300 mb-2 block">Postal Code</label>
+            <input
+              id="addressPostalCode"
+              formControlName="addressPostalCode"
+              type="number"
+              class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all duration-200"
+              [ngClass]="{'border-red-500': userForm.get('addressPostalCode')?.invalid && userForm.get('addressPostalCode')?.touched}"
+              placeholder="Enter postal code"
+              aria-required="true"
+              aria-describedby="addressPostalCodeError"
+            />
+            <svg *ngIf="userForm.get('addressPostalCode')?.valid && userForm.get('addressPostalCode')?.touched" class="absolute right-3 top-10 transform -translate-y-1/2 h-5 w-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <div
+              id="addressPostalCodeError"
+              *ngIf="userForm.get('addressPostalCode')?.invalid && userForm.get('addressPostalCode')?.touched"
+              class="text-red-500 text-xs mt-1.5 animate-fade-in"
+            >
+              <span *ngIf="userForm.get('addressPostalCode')?.errors?.['required']">Postal code is required</span>
+              <span *ngIf="userForm.get('addressPostalCode')?.errors?.['min']">Postal code must be a positive number</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative mt-6">
+          <label for="addressCountry" class="text-sm font-medium text-gray-300 mb-2 block">Country</label>
+          <input
+            id="addressCountry"
+            formControlName="addressCountry"
+            type="text"
+            class="w-full bg-gray-700 text-white border border-gray-600 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all duration-200"
+            [ngClass]="{'border-red-500': userForm.get('addressCountry')?.invalid && userForm.get('addressCountry')?.touched}"
+            placeholder="Enter country"
+            aria-required="true"
+            aria-describedby="addressCountryError"
+          />
+          <svg *ngIf="userForm.get('addressCountry')?.valid && userForm.get('addressCountry')?.touched" class="absolute right-3 top-10 transform -translate-y-1/2 h-5 w-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <div
+            id="addressCountryError"
+            *ngIf="userForm.get('addressCountry')?.invalid && userForm.get('addressCountry')?.touched"
+            class="text-red-500 text-xs mt-1.5 animate-fade-in"
+          >
+            <span *ngIf="userForm.get('addressCountry')?.errors?.['required']">Country is required</span>
+            <span *ngIf="userForm.get('addressCountry')?.errors?.['maxlength']">Country must not exceed 50 characters</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="flex justify-end space-x-4 pt-6">
+        <button
+          type="button"
+          class="bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-6 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 transform hover:scale-105"
+          (click)="cancel()"
+          aria-label="Cancel user creation"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-medium py-2 px-6 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cyan-400 transform hover:scale-105 flex items-center"
+          [disabled]="userForm.invalid || isSubmitting"
+          aria-label="Create admin user"
+        >
+          <span>{{ isSubmitting ? 'Creating...' : 'Create Admin' }}</span>
+          <span *ngIf="isSubmitting" class="spinner ml-2"></span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

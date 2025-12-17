@@ -1,0 +1,5 @@
+table th, table td { @apply border border-gray-600; }
+@media (max-width: 768px) {
+    table { font-size: 0.875rem; }
+    .flex.gap-2 button { @apply px-2 py-1 text-xs; }
+}

@@ -1,0 +1,32 @@
+@keyframes spinWithScale {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+    50% {
+        transform: rotate(180deg) scale(1.05);
+    }
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+@keyframes waveBackground {
+    0% {
+        background-position: 0% 50%;
+
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.animate-spinWithScale {
+    animation: spinWithScale 2s ease-in-out infinite;
+}
+
+.animate-waveBackground {
+    animation: waveBackground 10s ease-in-out infinite;
+}

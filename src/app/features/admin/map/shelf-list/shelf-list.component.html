@@ -1,0 +1,59 @@
+<div class="min-h-screen p-4 sm:p-6">
+    <app-breadcrumb [path]="breadcrumbPath" [showBack]="true" class="mb-6"></app-breadcrumb>
+    <div class=" rounded-xl p-6 shadow-lg w-full max-w-6xl mx-auto">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-semibold text-[#363636]">List Shelves</h2>
+            <button (click)="addShelf()"
+                    class="bg-gradient-to-r from-[#00762b] to-[#565656] hover:from-[#006622] hover:to-[#4d4d4d] text-white font-medium py-2 px-6 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#00762b] transform hover:scale-105"
+            >
+                Add Shelf
+            </button>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div *ngIf="loading" class="flex justify-center py-8">
+            <div class="animate-spin rounded-full h-8 w-8 border-2 border-blue-500 border-t-transparent"></div>
+        </div>
+
+        <!-- Table -->
+        <div *ngIf="!loading" class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm border border-[#004b26] ">
+                <thead class="bg-[#004b26] text-[#eeeeee]">
+                <tr >
+                    <th class="p-4 font-semibold  border-b border-[#004b26]">Nom</th>
+                    <th class="p-4 font-semibold  border-b border-[#004b26]">Description</th>
+                    <th class="p-4 font-semibold  border-b border-[#004b26]">Caméras Associées</th>
+                    <th class="p-4 font-semibold  border-b border-[#004b26]">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let shelf of shelves$ | async; trackBy: trackByShelfId"
+                    class="border-t border-[#004b26]  transition-colors duration-150 text-[#363636]">
+                    <td class="p-4  border-b border-[#004b26]">{{ shelf.name }}</td>
+                    <td class="p-4  border-b border-[#004b26]">{{ shelf.description || 'Aucune' }}</td>
+                    <td class="p-4  border-b border-[#004b26]">
+                            <span *ngIf="getCameraCount(shelf) > 0">
+                                {{ getCameraCount(shelf) }} caméra(s)
+                            </span>
+                        <span *ngIf="getCameraCount(shelf) === 0" class="text-gray-400">Aucune</span>
+                    </td>
+                    <td class="p-4  border-b border-[#004b26]">
+                        <button (click)="deleteShelf(shelf)"
+                                class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm">
+                            Supprimer
+                        </button>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="!loading && (shelves$ | async)?.length === 0" class="text-center py-12 text-gray-400">
+            <p>Aucun shelf trouvé pour cette map.</p>
+            <button (click)="addShelf()" class="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg mt-4">
+                Créer le premier
+            </button>
+        </div>
+    </div>
+</div>

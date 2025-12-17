@@ -1,0 +1,153 @@
+<div class="min-h-screen  p-4 sm:p-6">
+    <app-breadcrumb [path]="breadcrumbPath" [showBack]="true" class="mb-6"></app-breadcrumb>
+    <div
+            class=" mx-auto  rounded-2xl shadow-xl p-6 sm:p-8 transform transition-all duration-300 hover:shadow-2xl">
+        <h2 class="text-3xl font-bold text-[#363636]-6">{{ isEditMode ? 'Edit Project' : 'Create New Project' }}</h2>
+        <form [formGroup]="addProjectForm" (ngSubmit)="onSubmit()" class="space-y-6 ">
+            <div>
+                <label for="name" class="block text-sm font-medium text-[#363636]">Project Name</label>
+                <input
+                        id="name"
+                        formControlName="name"
+                        type="text"
+                        class="mt-1 block w-full  border bg-[#eeeeee] border-[#00762b] text-[#363636] rounded-lg py-2 px-3  focus:outline-none focus:ring-2 focus:ring-[#00762b] focus:border-transparent transition-all duration-200"
+                        [ngClass]="{'border-red-500': addProjectForm.get('name')?.invalid && addProjectForm.get('name')?.touched}"
+                        placeholder="Enter project name"
+                        aria-describedby="name-error"
+                />
+                <div *ngIf="addProjectForm.get('name')?.invalid && addProjectForm.get('name')?.touched" id="name-error"
+                     class="text-red-500 text-xs mt-1">
+                    <span *ngIf="addProjectForm.get('name')?.errors?.['required']">Project name is required.</span>
+                </div>
+            </div>
+            <div>
+                <label for="description" class="block text-sm font-medium text-[#363636]">Description</label>
+                <textarea
+                        id="description"
+                        formControlName="description"
+                        rows="4"
+                        class="mt-1 block w-full border bg-[#eeeeee] border-[#00762b] text-[#363636]  rounded-lg py-2 px-3  focus:outline-none focus:ring-2 focus:ring-[#00762b] focus:border-transparent transition-all duration-200 resize-vertical"
+                        [ngClass]="{'border-red-500': addProjectForm.get('description')?.invalid && addProjectForm.get('description')?.touched}"
+                        placeholder="Enter project description"
+                        aria-describedby="description-error"
+                ></textarea>
+                <div *ngIf="addProjectForm.get('description')?.invalid && addProjectForm.get('description')?.touched"
+                     id="description-error" class="text-red-500 text-xs mt-1">
+                    <span *ngIf="addProjectForm.get('description')?.errors?.['required']">Description is required.</span>
+                </div>
+            </div>
+            <div>
+                <label for="addressStreet" class="block text-sm font-medium text-[#363636]">Street Address</label>
+                <input
+                        id="addressStreet"
+                        formControlName="addressStreet"
+                        type="text"
+                        class="mt-1 block w-full bg-[#eeeeee] border border-[#565656] rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-[#00762b] focus:border-transparent transition-all duration-200"
+                        [ngClass]="{'border-red-500': addProjectForm.get('addressStreet')?.invalid && addProjectForm.get('addressStreet')?.touched}"
+                        placeholder="Enter street address"
+                        aria-describedby="addressStreet-error"
+                />
+                <div *ngIf="addProjectForm.get('addressStreet')?.invalid && addProjectForm.get('addressStreet')?.touched"
+                     id="addressStreet-error" class="text-red-500 text-xs mt-1">
+                    <span *ngIf="addProjectForm.get('addressStreet')?.errors?.['required']">Street address is required.</span>
+                    <span *ngIf="addProjectForm.get('addressStreet')?.errors?.['maxlength']">Street address must not exceed 100 characters.</span>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="addressCity" class="block text-sm font-medium text-[#363636]">City</label>
+                    <input
+                            id="addressCity"
+                            formControlName="addressCity"
+                            type="text"
+                            class="mt-1 block w-full bg-[#eeeeee] border border-[#565656] rounded-lg py-2 px-3  focus:outline-none focus:ring-2 focus:ring-[#00762b] focus:border-transparent transition-all duration-200"
+                            [ngClass]="{'border-red-500': addProjectForm.get('addressCity')?.invalid && addProjectForm.get('addressCity')?.touched}"
+                            placeholder="Enter city"
+                            aria-describedby="addressCity-error"
+                    />
+                    <div *ngIf="addProjectForm.get('addressCity')?.invalid && addProjectForm.get('addressCity')?.touched"
+                         id="addressCity-error" class="text-red-500 text-xs mt-1">
+                        <span *ngIf="addProjectForm.get('addressCity')?.errors?.['required']">City is required.</span>
+                        <span
+                                *ngIf="addProjectForm.get('addressCity')?.errors?.['maxlength']">City must not exceed 50 characters.</span>
+                    </div>
+                </div>
+                <div>
+                    <label for="addressState" class="block text-sm font-medium text-[#363636]">State</label>
+                    <input
+                            id="addressState"
+                            formControlName="addressState"
+                            type="text"
+                            class="mt-1 block w-full bg-[#eeeeee] border border-[#565656] rounded-lg py-2 px-3  focus:outline-none focus:ring-2 focus:ring-[#00762b] focus:border-transparent transition-all duration-200"
+                            [ngClass]="{'border-red-500': addProjectForm.get('addressState')?.invalid && addProjectForm.get('addressState')?.touched}"
+                            placeholder="Enter state"
+                            aria-describedby="addressState-error"
+                    />
+                    <div *ngIf="addProjectForm.get('addressState')?.invalid && addProjectForm.get('addressState')?.touched"
+                         id="addressState-error" class="text-red-500 text-xs mt-1">
+                        <span *ngIf="addProjectForm.get('addressState')?.errors?.['required']">State is required.</span>
+                        <span
+                                *ngIf="addProjectForm.get('addressState')?.errors?.['maxlength']">State must not exceed 50 characters.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="addressPostalCode" class="block text-sm font-medium text-[#363636]">Postal Code</label>
+                    <input
+                            id="addressPostalCode"
+                            formControlName="addressPostalCode"
+                            type="text"
+                            class="mt-1 block w-full bg-[#eeeeee] border border-[#565656] rounded-lg py-2 px-3  focus:outline-none focus:ring-2 focus:ring-[#00762b] focus:border-transparent transition-all duration-200"
+                            [ngClass]="{'border-red-500': addProjectForm.get('addressPostalCode')?.invalid && addProjectForm.get('addressPostalCode')?.touched}"
+                            placeholder="Enter postal code"
+                            aria-describedby="addressPostalCode-error"
+                    />
+                    <div
+                            *ngIf="addProjectForm.get('addressPostalCode')?.invalid && addProjectForm.get('addressPostalCode')?.touched"
+                            id="addressPostalCode-error" class="text-red-500 text-xs mt-1">
+                        <span *ngIf="addProjectForm.get('addressPostalCode')?.errors?.['required']">Postal code is required.</span>
+                        <span *ngIf="addProjectForm.get('addressPostalCode')?.errors?.['pattern']">Postal code must be a valid number.</span>
+                    </div>
+                </div>
+                <div>
+                    <label for="addressCountry" class="block text-sm font-medium text-[#363636]">Country</label>
+                    <input
+                            id="addressCountry"
+                            formControlName="addressCountry"
+                            type="text"
+                            class="mt-1 block w-full bg-[#eeeeee] border border-[#565656] rounded-lg py-2 px-3  focus:outline-none focus:ring-2 focus:ring-[#00762b] focus:border-transparent transition-all duration-200"
+                            [ngClass]="{'border-red-500': addProjectForm.get('addressCountry')?.invalid && addProjectForm.get('addressCountry')?.touched}"
+                            placeholder="Enter country"
+                            aria-describedby="addressCountry-error"
+                    />
+                    <div *ngIf="addProjectForm.get('addressCountry')?.invalid && addProjectForm.get('addressCountry')?.touched"
+                         id="addressCountry-error" class="text-red-500 text-xs mt-1">
+                        <span *ngIf="addProjectForm.get('addressCountry')?.errors?.['required']">Country is required.</span>
+                        <span *ngIf="addProjectForm.get('addressCountry')?.errors?.['maxlength']">Country must not exceed 50 characters.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-end space-x-3">
+                <button
+                        type="button"
+                        class="bg-transparent border-2 border-[#000000] text-[#000000] hover:bg-[#000000]  font-medium py-1 px-3 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#565656] transform hover:scale-105"
+
+                        (click)="cancel()"
+                        aria-label="Cancel"
+                >
+                    Cancel
+                </button>
+                <button
+                        type="submit"
+                        class="bg-gradient-to-r text-white from-[#00762b] to-[#565656] hover:from-[#006622] hover:to-[#4d4d4d]  font-medium py-2 px-6 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#00762b] transform hover:scale-105"
+                        [disabled]="addProjectForm.invalid || isSubmitting"
+                >
+                    <span *ngIf="!isSubmitting">{{ isEditMode ? 'Update Project' : 'Create Project' }}</span>
+                    <span *ngIf="isSubmitting"
+                          class="spinner w-5 h-5 border-2 border-t-white border-[#565656] rounded-full animate-spin inline-block"></span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

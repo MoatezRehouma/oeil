@@ -1,0 +1,12 @@
+  <div class="chart-container" #scrollContainer>
+    <div class="chart-wrapper" #chartWrapper>
+      <canvas
+        baseChart
+        #chart
+        [data]="lineChartData"
+        [options]="lineChartOptions"
+        type="line"
+      >
+      </canvas>
+    </div>
+  </div>

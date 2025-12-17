@@ -1,0 +1,22 @@
+.chart-container {
+  overflow-x: auto;
+  overflow-y: hidden;
+  width: 100%;
+  padding-bottom: 0.5rem;
+  scrollbar-color: rgba(139, 92, 246, 0.4) transparent;
+  scrollbar-width: thin;
+
+  &::-webkit-scrollbar {
+    height: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.4);
+    border-radius: 6px;
+  }
+}
+
+.chart-wrapper {
+  position: relative;
+  min-width: 600px;
+  height: 300px;
+}

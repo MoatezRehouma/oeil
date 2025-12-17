@@ -1,0 +1,98 @@
+<div class="flex-1 bg-[#004b26] rounded-2xl p-6 flex flex-col" *ngIf="previewMap">
+  <h2 *ngIf="!hideTitle" class="text-2xl font-bold text-white mb-4">Map Preview</h2>
+  <div class="flex-1 border border-gray-500 rounded-lg overflow-hidden">
+    <svg
+      (click)="onSvgClick($event)"
+      [attr.viewBox]="viewBox"
+      class="w-full h-full cursor-crosshair"
+      preserveAspectRatio="xMidYMid meet"
+      aria-label="Map preview"
+    >
+      <rect [attr.fill]="colors.SVG_BACKGROUND" [attr.width]="viewBoxWidth" [attr.height]="viewBoxHeight" x="0" y="0"/>
+      <g *ngIf="hasValidPointsForPolyline(previewMap)">
+        <polyline
+          [attr.points]="getPolylinePoints(previewMap.points)"
+          [attr.stroke-width]="lineWidth"
+          [attr.stroke]="colors.LINE"
+          fill="none"
+        />
+      </g>
+      <circle
+        *ngFor="let point of previewMap.points; trackBy: trackByPoint"
+        [attr.cx]="point.x"
+        [attr.cy]="point.y"
+        [attr.fill]="colors.POINT"
+        [attr.r]="pointRadius"
+      />
+      <g *ngFor="let zone of previewMap.zones; trackBy: trackByZone">
+        <polygon
+          *ngIf="hasValidPointsForPolygon(zone)"
+          [attr.points]="getPolygonPoints(zone.points)"
+          [attr.stroke-width]="lineWidth"
+          [attr.stroke]="zone.color || colors.ZONE_STROKE"
+          [attr.fill]="zone.color || colors.ZONE"
+        />
+        <circle
+          *ngFor="let point of zone.points; trackBy: trackByPoint"
+          [attr.cx]="point.x"
+          [attr.cy]="point.y"
+          [attr.fill]="colors.POINT"
+          [attr.r]="pointRadius"
+        />
+        <text
+          *ngIf="zone.points.length"
+          [attr.x]="zone.points[0].x"
+          [attr.y]="zone.points[0].y"
+          fill="#FFFFFF"
+          font-size="2"
+        >{{ zone.name }}</text>
+      </g>
+      <g *ngFor="let ioZone of previewMap.inputOutputs; trackBy: trackByIOZone">
+        <polygon
+          *ngIf="hasValidPointsForPolygon(ioZone)"
+          [attr.points]="getPolygonPoints(ioZone.points)"
+          [attr.stroke-width]="lineWidth"
+          [attr.stroke]="colors.ZONE_STROKE"
+          [attr.fill]="colors.IO_ZONE"
+        />
+        <circle
+          *ngFor="let point of ioZone.points; trackBy: trackByPoint"
+          [attr.cx]="point.x"
+          [attr.cy]="point.y"
+          [attr.r]="pointRadius"
+          [attr.fill]="colors.POINT"
+        />
+        <text
+          *ngIf="ioZone.points.length"
+          [attr.x]="ioZone.points[0].x"
+          [attr.y]="ioZone.points[0].y"
+          fill="#FFFFFF"
+          font-size="2"
+        >{{ ioZone.name }}</text>
+      </g>
+      <g *ngFor="let camera of previewMap.cameras; trackBy: trackByCamera">
+        <circle
+          *ngIf="camera.points"
+          [attr.cx]="camera.points.x"
+          [attr.cy]="camera.points.y"
+          [attr.fill]="colors.CAMERA"
+          [attr.r]="pointRadius"
+        />
+        <text
+          *ngIf="camera.points"
+          [attr.x]="camera.points.x"
+          [attr.y]="camera.points.y - 3"
+          fill="#FFFFFF"
+          font-size="2"
+        >{{ camera.name }}</text>
+      </g>
+      <circle
+        *ngFor="let svgPoint of svgPoints; trackBy: trackBySvgPoint"
+        [attr.cx]="svgPoint.point.x"
+        [attr.cy]="svgPoint.point.y"
+        [attr.fill]="svgPoint.color"
+        [attr.r]="pointRadius"
+      />
+    </svg>
+  </div>
+</div>

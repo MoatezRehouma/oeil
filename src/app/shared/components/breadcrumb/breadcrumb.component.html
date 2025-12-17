@@ -1,0 +1,74 @@
+<div class="flex items-center gap-4 mb-6 border-b border-gray-700 pb-4">
+    <!-- Back Button -->
+    <button
+            *ngIf="showBack"
+            class="p-2 rounded-full bg-[#3d3d3d] hover:bg-[#3d3d3d] text-[#cfcccc] hover:text-[#cfcccc] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cyan-400 transform hover:scale-105"
+            (click)="goBack()"
+            aria-label="Go back to previous page"
+            title="Go Back"
+    >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+    </button>
+
+    <!-- Breadcrumb Navigation -->
+    <nav class="flex items-center gap-2 text-sm" aria-label="Breadcrumb">
+        <!-- Ellipsis for Mobile -->
+        <div *ngIf="path.length > 2" class="relative md:hidden">
+            <button
+                    class="text-[#363636] hover:text-cyan-400 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cyan-400 p-1"
+                    (click)="toggleTooltip()"
+                    aria-label="Show breadcrumb path"
+            >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                     xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M8 12h.01M12 12h.01M16 12h.01"></path>
+                </svg>
+            </button>
+            <div
+                    *ngIf="showTooltip"
+                    class="absolute left-0 top-8 bg-gray-800 text-[#363636] text-xs rounded-lg py-2 px-3 shadow-lg z-[1000] animate-fade-in min-w-max"
+            >
+                <span>{{ path.slice(0, -1).join(' › ') }}</span>
+                <div class="absolute -top-2 left-4 w-0 h-0 border-4 border-transparent border-b-gray-800"></div>
+            </div>
+        </div>
+
+        <!-- Breadcrumbs -->
+        <ng-container *ngFor="let crumb of path; let i = index">
+            <a
+                    *ngIf="i < path.length - 1"
+
+                    class="text-[#363636] hover:text-[#00762b] transition-all duration-200 md:inline hidden"
+                    [attr.aria-current]="i === path.length - 1 ? 'page' : null"
+                    [attr.aria-label]="'Navigate to ' + crumb"
+            >
+                {{ crumb }}
+            </a>
+            <span
+                    *ngIf="i === path.length - 1"
+                    class="text-[#363636] font-semibold"
+                    aria-current="page"
+            >
+        {{ crumb }}
+      </span>
+            <span
+                    *ngIf="i < path.length - 1"
+                    class="text-gray-500 mx-1 md:inline hidden"
+                    aria-hidden="true"
+            >
+        ›
+      </span>
+            <!-- Last crumb visible on mobile -->
+            <span
+                    *ngIf="i === path.length - 1"
+                    class="text-[#363636] font-semibold md:hidden"
+                    aria-current="page"
+            >
+        {{ crumb }}
+      </span>
+        </ng-container>
+    </nav>
+</div>

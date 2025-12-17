@@ -1,0 +1,98 @@
+<div class="p-6">
+    <app-breadcrumb [path]="breadcrumbPath" [showBack]="true"></app-breadcrumb>
+
+    <!-- Configuration Inputs and Control Buttons -->
+    <div class="flex flex-col space-y-4 mb-8">
+        <div class="flex space-x-4">
+            <div class="flex-1">
+                <label for="refreshInterval" class="block text-sm font-medium text-[#363636]">Refresh Interval
+                    (seconds)</label>
+                <input
+                        id="refreshInterval"
+                        type="number"
+                        [(ngModel)]="refreshInterval"
+                        min="1"
+                        class="mt-1 block w-full rounded-md border bg-[#eeeeee] border-[#00762b] text-[#363636]  p-2 focus:ring-[#00762b] focus:border-[#00762b]"
+                        [disabled]="!canStart"
+                />
+            </div>
+            <div class="flex-1">
+                <label for="heatmapSaveInterval" class="block text-sm font-medium text-[#363636]">Heatmap Save Interval
+                    (seconds)</label>
+                <input
+                        id="heatmapSaveInterval"
+                        type="number"
+                        [(ngModel)]="heatmapSaveInterval"
+                        min="1"
+                        class="mt-1 block w-full rounded-md border bg-[#eeeeee] border-[#00762b] text-[#363636]  p-2 focus:ring-[#00762b] focus:border-[#00762b]"
+                        [disabled]="!canStart"
+                />
+            </div>
+        </div>
+        <div class="flex justify-center space-x-4">
+            <button
+                    (click)="startHeatmap()"
+                    [disabled]="!canStart"
+                    class="flex items-center px-6 py-3 bg-green-600 text-white rounded-xl shadow-md hover:bg-green-700 focus:ring-2 focus:ring-green-400 transition-all disabled:bg-gray-400 disabled:cursor-not-allowed"
+                    aria-label="Start heatmap"
+            >
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M14.752 11.168l-6.586-3.793A1 1 0 007 8.293v7.414a1 1 0 001.166.918l6.586-3.793a1 1 0 000-1.836z">
+                    </path>
+                </svg>
+                Start Heatmap
+            </button>
+            <button
+                    (click)="stopHeatmap()"
+                    [disabled]="!canStop"
+                    class="flex items-center px-6 py-3 bg-red-600 text-white rounded-xl shadow-md hover:bg-red-700 focus:ring-2 focus:ring-red-400 transition-all disabled:bg-gray-400 disabled:cursor-not-allowed"
+                    aria-label="Stop pipeline"
+            >
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6h12v12H6z"></path>
+                </svg>
+                Stop Pipeline
+            </button>
+        </div>
+    </div>
+
+    <!-- Heatmap Display -->
+    <div class=" rounded-2xl shadow-lg hover:shadow-2xl transition-all overflow-hidden" *ngIf="!canStart">
+        <div class="p-4">
+            <h3 class="text-lg font-semibold text-[#363636]  mb-3">{{ previewMap.name }} Heatmap</h3>
+            <div class="relative w-full aspect-video">
+                <img
+                        *ngIf="heatmapImage"
+                        [src]="getSafeUrl(heatmapImage)"
+                        [alt]="'Heatmap for ' + previewMap.name"
+                        class="w-full h-full object-contain rounded-xl"
+                        loading="lazy"
+                />
+                <div *ngIf="!heatmapImage" class="w-full h-full flex items-center justify-center bg-gray-700 rounded-xl">
+                    <div class="text-center">
+                        <svg class="mx-auto h-12 w-12 text-gray-400 mb-3 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        <p class="text-gray-300">Connecting to heatmap stream...</p>
+                    </div>
+                </div>
+                <span
+                        class="absolute top-2 left-2 h-3 w-3 rounded-full"
+                        [ngClass]="{'bg-green-500': socket?.connected, 'bg-yellow-500': !canStart && !socket?.connected, 'bg-gray-400': canStart}"
+                ></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!heatmapImage && canStart" class="text-center py-12">
+        <svg class="mx-auto h-16 w-16 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+             xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+        </svg>
+        <h3 class="text-lg font-semibold text-gray-300 mb-2">No Heatmap Available</h3>
+        <p class="text-gray-400">Click "Start Heatmap" to generate and display the heatmap.</p>
+    </div>
+</div>

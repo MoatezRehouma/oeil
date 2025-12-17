@@ -1,0 +1,84 @@
+<div class="h-full flex items-center justify-center w-full">
+  <form class="w-[70%] max-w-[400px]" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <h1 class="text-[#00762b] text-6xl font-light mb-8">LOGIN</h1>
+    <!-- Username Input -->
+    <div class="mb-4">
+      <input
+        type="text"
+        class="w-full bg-transparent border-0 border-b border-white/50 text-[#363636] p-2.5 mb-5 placeholder-[#363636] focus:border-[#19984f] outline-none"
+        placeholder="Username"
+        formControlName="username"
+      />
+      <div class="text-red-500 text-sm mt-[-15px] mb-2.5" *ngIf="email?.touched && email?.invalid">
+        <small *ngIf="email?.errors?.['required']">Email is required.</small>
+        <small *ngIf="email?.errors?.['username']">Invalid email format.</small>
+      </div>
+    </div>
+    <!-- Password Input -->
+    <div class="mb-4 relative">
+      <input
+        [type]="showPassword ? 'text' : 'password'"
+        class="w-full bg-transparent border-0 border-b border-white/50 text-[#363636] p-2.5 mb-5 placeholder-[#363636] focus:border-[#19984f] outline-none"
+        placeholder="Password"
+        formControlName="password"
+      />
+      <!-- Eye Icon (visible) -->
+      <svg
+        *ngIf="!showPassword"
+        (click)="togglePassword()"
+        class="absolute top-1/2 right-2.5 transform -translate-y-1/2 cursor-pointer text-[#19984f] hover:text-gray-400"
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+        <circle cx="12" cy="12" r="3" />
+      </svg>
+      <!-- Eye-Off Icon (hidden) -->
+      <svg
+        *ngIf="showPassword"
+        (click)="togglePassword()"
+        class="absolute top-1/2 right-2.5 transform -translate-y-1/2 cursor-pointer text-[#19984f] hover:text-gray-400"
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#19984f"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+        <path
+          d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"
+        />
+        <path
+          d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"
+        />
+        <line x1="2" x2="22" y1="2" y2="22" />
+      </svg>
+      <div class="text-red-500 text-sm mt-[-15px] mb-2.5" *ngIf="password?.touched && password?.invalid">
+        <small *ngIf="password?.errors?.['required']">Password is required.</small>
+      </div>
+    </div>
+    <!-- Submit Button -->
+    <button
+      type="submit"
+      class="w-full bg-transparent border-2 border-[#00762b] text-[#00762b] hover:bg-[#00762b] hover:text-white rounded py-2.5 mt-8 lowercase transition-colors duration-300"
+      [disabled]="isSubmitting"
+    >
+      <span *ngIf="!isSubmitting">login</span>
+      <span
+        *ngIf="isSubmitting"
+        class="inline-block w-5 h-5 border-4 border-white/30 border-t-white rounded-full animate-spin"
+      ></span>
+    </button>
+  </form>
+</div>

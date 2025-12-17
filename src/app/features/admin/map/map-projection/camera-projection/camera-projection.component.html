@@ -1,0 +1,75 @@
+<div class=" rounded-xl p-6 shadow-lg w-full max-w-7xl mx-auto">
+    <h2 class="text-2xl font-semibold text-[#363636] mb-6">Camera Projection</h2>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Video Stream Section (désormais Image Statique) -->
+        <div class="relative w-full rounded-lg overflow-hidden ">
+            <!-- Image statique cachée pour référence de dimensions -->
+            <img
+                #staticImageRef
+                [src]="frameBase64 ? 'data:image/jpeg;base64,' + frameBase64 : ''"
+                id="image"
+                alt="Static camera frame"
+                (load)="onStaticImageLoad()"
+            >
+
+            <canvas
+                #canvasElement
+                (click)="handleCanvasClick($event)"
+                class="absolute top-0 left-0 cursor-crosshair w-full h-full"
+            ></canvas>
+
+            <!-- Loader pendant le chargement -->
+            <div *ngIf="isLoadingImage" class="absolute inset-0 flex items-center justify-center bg-gray-700 bg-opacity-75">
+                <div class="animate-spin rounded-full h-8 w-8 border-2 border-white border-t-transparent"></div>
+            </div>
+
+            <div class="absolute bottom-4 left-4 flex gap-3 flex-wrap">
+                <button
+                        (click)="undoLastPoint()"
+                        [disabled]="!canUndo || isProcessing"
+                        class="bg-red-500 hover:bg-red-600 text-white font-medium py-2 px-4 rounded-lg transition-all duration-200 transform hover:scale-105 disabled:bg-gray-600 disabled:cursor-not-allowed"
+                        aria-label="Undo last point"
+                >
+                    Undo
+                </button>
+                <button
+                        (click)="calculateProjection()"
+                        [disabled]="!canCalculateProjection || isProcessing"
+                        class="bg-cyan-500 hover:bg-cyan-600 text-white font-medium py-2 px-4 rounded-lg transition-all duration-200 transform hover:scale-105 disabled:bg-gray-600 disabled:cursor-not-allowed flex items-center"
+                        aria-label="Calculate projection"
+                >
+                    <span *ngIf="!isCalculating">Calculate</span>
+                    <div *ngIf="isCalculating" class="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent ml-2"></div>
+                </button>
+                <button
+                        (click)="resetProjection()"
+                        [disabled]="isProcessing"
+                        class="bg-yellow-500 hover:bg-yellow-600 text-white font-medium py-2 px-4 rounded-lg transition-all duration-200 transform hover:scale-105"
+                        aria-label="Reset projection"
+                >
+                    Reset
+                </button>
+                <button
+                        (click)="confirmAndSave()"
+                        [disabled]="!canConfirm || isProcessing"
+                        class="bg-green-500 hover:bg-green-600 text-white font-medium py-2 px-4 rounded-lg transition-all duration-200 transform hover:scale-105 disabled:bg-gray-600 disabled:cursor-not-allowed flex items-center"
+                        aria-label="Save projection"
+                >
+                    <span *ngIf="!isSaving">Save</span>
+                    <div *ngIf="isSaving" class="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent ml-2"></div>
+                </button>
+            </div>
+        </div>
+        <!-- Map Preview Section (inchangée) -->
+        <div class="w-full h-[50%] rounded-lg">
+            <app-map-preview
+                    [previewMap]="previewMap"
+                    (svgClick)="handleSvgClick($event)"
+                    [svgPoints]="svgPoints"
+                    [hideTitle]="true"
+                    class="w-full h-full"
+            ></app-map-preview>
+        </div>
+    </div>
+</div>

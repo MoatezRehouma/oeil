@@ -1,0 +1,3 @@
+<app-spinner *ngIf="loading$ | async"></app-spinner>
+<router-outlet *ngIf="!(loading$ | async)"></router-outlet>
+

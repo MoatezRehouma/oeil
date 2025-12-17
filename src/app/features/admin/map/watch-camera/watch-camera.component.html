@@ -1,0 +1,157 @@
+<div class="p-6">
+    <app-breadcrumb [path]="breadcrumbPath" [showBack]="true"></app-breadcrumb>
+    <!-- Pipeline Control Buttons (global, inchangé) -->
+    <div class="flex justify-center space-x-6 mb-8">
+        <button
+                (click)="startPipeline()"
+                [disabled]="!canStart"
+                class="flex items-center px-6 py-3 bg-green-600 text-white rounded-xl shadow-md hover:bg-green-700 focus:ring-2 focus:ring-green-400 transition-all disabled:bg-gray-400 disabled:cursor-not-allowed"
+                aria-label="Start pipeline"
+        >
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M14.752 11.168l-6.586-3.793A1 1 0 007 8.293v7.414a1 1 0 001.166.918l6.586-3.793a1 1 0 000-1.836z">
+                </path>
+            </svg>
+            Start Pipeline
+        </button>
+        <button
+                (click)="stopPipeline()"
+                [disabled]="!canStop"
+                class="flex items-center px-6 py-3 bg-red-600 text-white rounded-xl shadow-md hover:bg-red-700 focus:ring-2 focus:ring-red-400 transition-all disabled:bg-gray-400 disabled:cursor-not-allowed"
+                aria-label="Stop pipeline"
+        >
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6h12v12H6z"></path>
+            </svg>
+            Stop Pipeline
+        </button>
+        <button
+                (click)="deleteAllPipelines()"
+                [disabled]="!canStop"
+                class="flex items-center px-6 py-3 bg-orange-600 text-white rounded-xl shadow-md hover:bg-orange-700 focus:ring-2 focus:ring-orange-400 transition-all disabled:bg-gray-400 disabled:cursor-not-allowed"
+                aria-label="Delete all pipelines"
+        >
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m7-3H4"></path>
+            </svg>
+            Delete All
+        </button>
+    </div>
+    <!-- Camera Grid (modifié pour images statiques + boutons par caméra) -->
+    <div
+            class="grid gap-6 grid-cols-1 md:grid-cols-2 xl:grid-cols-3"
+            *ngIf="!canStart"
+    >
+        <div
+                *ngFor="let cam of previewMap.cameras"
+                class="rounded-2xl shadow-lg hover:shadow-2xl transition-all overflow-hidden"
+                tabindex="0"
+        >
+            <div class="p-4" *ngIf="cam.id">
+                <h3 class="text-lg font-semibold text-[#363636] mb-3">
+                    {{ cam.name || ('Camera ' + cam.id) }}
+                </h3>
+                <!-- MODIF: Image statique (toujours affichée si chargée) -->
+                <div class="relative w-full aspect-video mb-4" *ngIf="staticFrames[cam.id]">
+                    <img
+                            [src]="getSafeUrl(staticFrames[cam.id])"
+                            [alt]="'Image statique pour ' + (cam.name || cam.id)"
+                            class="w-full h-full rounded-xl"
+                            loading="lazy"
+                    />
+                    <span
+                            class="absolute top-2 left-2 h-3 w-3 rounded-full bg-blue-500"
+                            title="Image statique chargée"
+                    ></span>
+                </div>
+                <!-- MODIF: Flux live seulement si caméra active -->
+                <div class="relative w-full aspect-video mb-4" *ngIf="activeCameraId === cam.id && frames[cam.id]">
+                    <img
+                            [src]="getSafeUrl(frames[cam.id!])"
+                            [alt]="'Flux live pour ' + (cam.name || cam.id)"
+                            class="w-full h-full rounded-xl"
+                            loading="lazy"
+                    />
+                    <span
+                            class="absolute top-2 left-2 h-3 w-3 rounded-full bg-green-500"
+                            title="Flux live actif"
+                    ></span>
+                </div>
+                <!-- MODIF: Boutons Start/Stop spécifiques à cette caméra -->
+                <div class="flex justify-center space-x-4 mb-4">
+                    <button
+                            (click)="startCameraStream(cam.id!)"
+                            [disabled]="activeCameraId === cam.id"
+                            class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:bg-gray-400"
+                    >
+                        Start
+                    </button>
+                    <button
+                            (click)="stopCameraStream(cam.id!)"
+                            [disabled]="activeCameraId !== cam.id"
+                            class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:bg-gray-400"
+                    >
+                        Stop
+                    </button>
+                </div>
+                <!-- Roof Notifier (inchangé, mais seulement si actif) -->
+                <ng-container *ngIf="isNotif(cam.cameraFunction!) && activeCameraId === cam.id && roofFrames[cam.id]">
+                    <h4 class="text-md font-semibold text-white mb-2">Roof Notifier</h4>
+                    <div class="relative w-full aspect-video mb-4">
+                        <img
+                                [src]="getSafeUrl(roofFrames[cam.id!])"
+                                [alt]="'Roof notifier flux pour ' + (cam.name || cam.id)"
+                                class="w-full h-full rounded-xl"
+                                loading="lazy"
+                        />
+                        <span class="absolute top-2 left-2 h-3 w-3 rounded-full bg-green-500"></span>
+                    </div>
+                </ng-container>
+                <!-- Notifications (inchangé) -->
+                <ng-container *ngIf="isNotif(cam.cameraFunction!)">
+                    <h4 class="text-md font-semibold text-white mb-2">Notifications</h4>
+                    <div class="notifications w-full">
+                        <div
+                                class="relative w-full aspect-video mb-4"
+                                *ngFor="let notif of notifications[cam.id!]; let i = index"
+                        >
+                            <img
+                                    *ngIf="notif"
+                                    [src]="getSafeUrl(notif)"
+                                    [alt]="'Notification ' + (i + 1) + ' pour ' + (cam.name || cam.id)"
+                                    class="w-full h-full rounded-xl"
+                                    loading="lazy"
+                            />
+                            <span class="absolute top-2 left-2 h-3 w-3 rounded-full bg-green-500"></span>
+                        </div>
+                        <div
+                                *ngIf="!notifications[cam.id!] || notifications[cam.id!].length === 0"
+                                class="text-gray-400 text-sm text-center py-6"
+                        >
+                            No notifications yet.
+                        </div>
+                    </div>
+                </ng-container>
+                <!-- Near Shelves Alerts (inchangé, mais seulement si actif) -->
+                <ng-container *ngIf="isNearShelves(cam.cameraFunction!) && activeCameraId === cam.id">
+                    <h4 class="text-md font-semibold text-[#363636] mb-2">Near Shelves Alerts</h4>
+                    <div class="text-notifications w-full bg-gray-700 rounded-xl p-4 max-h-48 overflow-y-auto">
+                        <div
+                                *ngFor="let alert of textNotifications[cam.id!]; let i = index"
+                                class="text-white text-sm mb-2 p-2 bg-blue-600 rounded-lg"
+                        >
+                            {{ alert }}
+                        </div>
+                        <div
+                                *ngIf="!textNotifications[cam.id!] || textNotifications[cam.id!].length === 0"
+                                class="text-gray-400 text-sm text-center py-6"
+                        >
+                            No near shelves alerts yet.
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+        </div>
+    </div>
+</div>

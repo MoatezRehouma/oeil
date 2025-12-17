@@ -1,0 +1,81 @@
+<div class="flex flex-col sm:flex-row justify-between items-center p-4 bg-[#eeeeee] rounded-b-lg border-t border-[#565656]">
+    <!-- Page Size Selector -->
+    <div class="mb-4 sm:mb-0">
+        <label for="pageSize" class="text-[#3d3d3d] text-sm mr-2">Items per page:</label>
+        <select
+                id="pageSize"
+                [(ngModel)]="pageSize"
+                (ngModelChange)="onPageSizeChange($event)"
+                class="bg-[#eeeeee] text-[#3d3d3d] border border-[#565656] rounded-lg py-1.5 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#00762b] transition-all duration-200"
+                aria-label="Select items per page"
+        >
+            <option *ngFor="let size of pageSizeOptions" [value]="size">{{ size }}</option>
+        </select>
+    </div>
+
+    <!-- Pagination Controls -->
+    <nav aria-label="Pagination" class="flex items-center space-x-2">
+        <button
+                class="w-10 h-10 flex items-center justify-center bg-[#565656] text-gray-300 rounded-lg hover:bg-[#00762b] hover:text-white transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#00762b]"
+                [disabled]="currentPage === 0"
+                (click)="onPageChange(currentPage - 1)"
+                aria-label="Previous page"
+        >
+            <span>&lt;</span>
+        </button>
+
+        <button
+                class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#00762b]"
+                [ngClass]="{'bg-[#00762b] text-white': currentPage === 0, 'bg-[#565656] text-gray-300 hover:bg-[#00762b] hover:text-white': currentPage !== 0}"
+                (click)="onPageChange(0)"
+                aria-label="Page 1"
+        >
+            1
+        </button>
+
+        <span
+                *ngIf="currentPage > 2 && totalPages > 3"
+                class="text-gray-400 px-2"
+                aria-hidden="true"
+        >
+      ...
+    </span>
+
+        <button
+                *ngFor="let page of getVisiblePages()"
+                class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#00762b]"
+                [ngClass]="{'bg-[#00762b] text-white': page === currentPage, 'bg-[#565656] text-gray-300 hover:bg-[#00762b] hover:text-white': page !== currentPage}"
+                (click)="onPageChange(page)"
+                [attr.aria-label]="'Page ' + (page + 1)"
+        >
+            {{ page + 1 }}
+        </button>
+
+        <span
+                *ngIf="totalPages > 3 && currentPage < totalPages - 2"
+                class="text-gray-400 px-2"
+                aria-hidden="true"
+        >
+      ...
+    </span>
+
+        <button
+                *ngIf="totalPages > 1"
+                class="w-10 h-10 flex items-center justify-center rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#00762b]"
+                [ngClass]="{'bg-[#00762b] text-white': currentPage === totalPages - 1, 'bg-[#565656] text-gray-300 hover:bg-[#00762b] hover:text-white': currentPage !== totalPages - 1}"
+                (click)="onPageChange(totalPages - 1)"
+                [attr.aria-label]="'Page ' + totalPages"
+        >
+            {{ totalPages }}
+        </button>
+
+        <button
+                class="w-10 h-10 flex items-center justify-center bg-[#565656] text-gray-300 rounded-lg hover:bg-[#00762b] hover:text-white transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#00762b]"
+                [disabled]="currentPage === totalPages - 1"
+                (click)="onPageChange(currentPage + 1)"
+                aria-label="Next page"
+        >
+            <span>&gt;</span>
+        </button>
+    </nav>
+</div>

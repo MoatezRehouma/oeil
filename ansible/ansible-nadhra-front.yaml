@@ -1,0 +1,27 @@
+- hosts: nadhra
+  become: yes
+  become_method: sudo
+  tasks:
+    - name: Stop the existing container if running
+      command: docker stop nadhra-front
+      ignore_errors: yes
+
+    - name: Remove the existing container if it exists
+      command: docker rm nadhra-front
+      ignore_errors: yes
+
+    - name: Remove the existing image if exists
+      command: docker rmi mosofty/nadhra-front:latest
+      ignore_errors: yes
+
+    - name: Run container on port 8480
+      docker_container:
+        name: nadhra-front
+        image: mosofty/nadhra-front:latest
+        ports:
+          - "8480:80"
+        network_mode: nadhra-net
+        restart_policy: always
+        state: started
+
+

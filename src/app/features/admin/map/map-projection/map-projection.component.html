@@ -1,0 +1,81 @@
+<div class="min-h-screen  p-4 sm:p-6">
+    <app-breadcrumb [path]="breadcrumbPath" [showBack]="true" class="mb-6"></app-breadcrumb>
+    <div *ngIf="isLoading" class="flex justify-center items-center h-64">
+        <div class="animate-spin rounded-full h-16 w-16 border-4 border-cyan-500 border-t-transparent"></div>
+        <span class="ml-4 text-white text-xl">Loading map data...</span>
+    </div>
+    <div
+            *ngIf="!isLoading"
+            class="mx-auto  rounded-2xl shadow-xl p-6 sm:p-8 transform transition-all duration-300 hover:shadow-2xl">
+        <div class="flex flex-col lg:flex-row gap-6">
+            <!-- Sidebar -->
+            <div class="w-full lg:w-64  rounded-lg p-4 overflow-y-auto">
+                <h2 class="text-2xl font-bold text-[#363636] mb-4">Map Projection</h2>
+                <div class="space-y-2">
+                    <button
+                            *ngFor="let camera of previewMap.cameras; let i = index; trackBy: trackByCameraId"
+                            (click)="selectStep(ProjectionStep.CameraProjection, i)"
+                            class="w-full text-left py-2 px-3 rounded-lg transition-all duration-200 transform hover:scale-105 flex items-center justify-between border border-[#00762b]"
+                            [ngClass]="{'bg-[#00762b] text-white': currentStep === ProjectionStep.CameraProjection && currentCameraIndex === i, ' text-[#363636] hover:bg-[#00762b]': !(currentStep === ProjectionStep.CameraProjection && currentCameraIndex === i)}"
+                    >
+                        <span>Step {{ i + 1 }}: {{ camera.name }} Projection</span>
+                        <span *ngIf="camera.hasTransformation" class="text-green-300 ml-2">✓</span>
+                    </button>
+                    <button
+                            (click)="selectStep(ProjectionStep.ZoneCreation)"
+                            [disabled]="!allCamerasProjected"
+                            class="w-full text-left py-2 px-3 rounded-lg transition-all duration-200 transform hover:scale-105 border border-[#00762b]"
+                            [ngClass]="{'bg-[#00762b] text-white': currentStep === ProjectionStep.ZoneCreation, 'text-[#363636] hover:bg-[#00762b]': currentStep !== ProjectionStep.ZoneCreation, 'opacity-50 cursor-not-allowed': !allCamerasProjected}"
+                            aria-label="Select zone creation step"
+                    >
+                        Step {{ previewMap.cameras.length + 1 }}: Zone Creation
+                    </button>
+                </div>
+                <div class="mt-4">
+                    <h3 class="text-lg font-medium text-[#363636] mb-2">Select Camera</h3>
+                    <select
+                            [(ngModel)]="selectedCameraId"
+                            (ngModelChange)="selectCamera($event)"
+                            class="w-full border border-[#00762b] text-[#363636]  rounded-lg py-2 px-3  focus:outline-none focus:ring-2 focus:ring-cyan-400 transition-all duration-200"
+                            aria-label="Select camera"
+                    >
+                        <option *ngFor="let camera of filteredCameras; trackBy: trackByCameraId" [value]="camera.id">
+                            {{ camera.name }} {{ camera.hasTransformation ? '(Completed)' : '' }}
+                        </option>
+                    </select>
+                </div>
+            </div>
+            <!-- Main Content -->
+            <div class="flex-1">
+                <app-camera-projection
+                        *ngIf="currentStep === ProjectionStep.CameraProjection"
+                        [previewMap]="previewMap"
+                        [selectedCameraId]="selectedCameraId"
+                        (previewMapChange)="previewMapChangeHandler($event)"
+                ></app-camera-projection>
+                <app-zone-in-out-creation
+                        *ngIf="currentStep === ProjectionStep.ZoneCreation"
+                        [previewMap]="previewMap"
+                        [selectedCameraId]="selectedCameraId"
+                        (previewMapChange)="previewMapChangeHandler($event)"
+                ></app-zone-in-out-creation>
+                <div class="flex justify-end space-x-3 mt-4">
+                    <button
+                            *ngIf="currentStep === ProjectionStep.ZoneCreation || currentCameraIndex > 0"
+                            (click)="previousStep()"
+                            class="bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-6 rounded-lg transition-all duration-200 transform hover:scale-105"
+                            [disabled]="currentStep === ProjectionStep.CameraProjection && currentCameraIndex === 0"
+                            aria-label="Previous step"
+                    >Previous
+                    </button>
+                    <button
+                            (click)="nextStep()"
+                            class="bg-transparent border-2 border-[#00762b] text-[#00762b] hover:bg-[#00762b] hover:text-white font-medium py-1 px-3 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#00762b] transform hover:scale-105"
+                            aria-label="Next step"
+                    >Next
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

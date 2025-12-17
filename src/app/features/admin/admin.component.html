@@ -1,0 +1,31 @@
+<div class="flex min-h-screen bg-[#eeeeee]">
+  <!-- Hamburger Menu Button -->
+  <button
+    class="md:hidden fixed top-4 left-4 z-[1100] w-10 h-8 flex flex-col justify-around cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-500 rounded"
+    (click)="toggleSidebar()"
+    aria-label="Toggle sidebar navigation"
+    aria-controls="sidebar"
+    [attr.aria-expanded]="isSidebarOpen"
+  >
+    <span class="w-full h-1 bg-white rounded transition-all duration-300 ease-in-out"
+          [ngClass]="{'rotate-45 translate-y-3': isSidebarOpen}"></span>
+    <span class="w-full h-1 bg-white rounded transition-all duration-300 ease-in-out"
+          [ngClass]="{'opacity-0': isSidebarOpen}"></span>
+    <span class="w-full h-1 bg-white rounded transition-all duration-300 ease-in-out"
+          [ngClass]="{'-rotate-45 -translate-y-3': isSidebarOpen}"></span>
+  </button>
+
+  <!-- Sidebar -->
+  <app-side-bar
+    id="sidebar"
+    [isOpen]="isSidebarOpen"
+
+    class="fixed top-0 left-0 h-full w-72 bg-[#eeeeee] text-white shadow-2xl transition-all duration-300 ease-in-out z-[1000]"
+    [ngClass]="{'-translate-x-full': !isSidebarOpen, 'translate-x-0': isSidebarOpen}"
+  ></app-side-bar>
+
+  <!-- Main Content -->
+  <main class="flex-1 md:ml-72 bg-[#eeeeee] min-h-screen transition-all duration-300">
+    <router-outlet></router-outlet>
+  </main>
+</div>

@@ -1,0 +1,53 @@
+<nav class="h-full flex flex-col bg-[#eeeeee] text-[#363636]  w-72 transform transition-transform duration-300 ease-in-out"
+     [ngClass]="{'translate-x-0': isOpen, '-translate-x-full': !isOpen}">
+    <!-- Logo -->
+    <div class="p-6 border-b bg-[#eeeeee] flex items-center justify-center">
+        <img alt="Nadhra Logo" src="/logo/spinner-logo.png" class="w-1/2"/>
+    </div>
+
+    <!-- Navigation Links -->
+    <ul class="flex-1 p-4 space-y-2">
+        <li
+                *ngFor="let item of navItems"
+                routerLink="{{ item.path }}"
+                routerLinkActive="active"
+                #rla="routerLinkActive"
+                (click)="closeSidebar()"
+                class="flex items-center p-3 rounded-lg cursor-pointer hover:bg-[#004b26] hover:text-[#eeeeee] transition-all duration-200"
+                [ngClass]="{'bg-[#004b26] text-[#eeeeee]': rla.isActive}"
+                [attr.aria-label]="item.label"
+                role="link"
+                (mouseenter)="onHover(item)"
+                (mouseleave)="onLeave()"
+        >
+            <img
+                    [src]="hoveredItem === item ? item.icon + '-gris.png' : (!rla.isActive ? item.icon + '-green.png' : item.icon + '-gris.png')"
+                    [alt]="item.label + ' Icon'"
+                    class="w-6 h-6 mr-3"
+                    [ngClass]="{'opacity-50': !rla.isActive}"
+            />
+            <span class="text-sm font-medium">{{ item.label }}</span>
+        </li>
+    </ul>
+
+    <!-- User Info -->
+    <div class="p-4 border-t border-[#004b26]">
+        <div class="flex items-center mb-4">
+            <div class="w-10 h-10 rounded-full bg-[#004b26] flex items-center justify-center mr-3">
+                <span class="text-white font-medium">{{ userInitials }}</span>
+            </div>
+            <div>
+                <p class="text-sm font-semibold">{{ userName }}</p>
+                <p class="text-xs text-gray-400">{{ userRole }}</p>
+            </div>
+        </div>
+        <button
+                (click)="logout()"
+                class="flex items-center w-full p-3 rounded-lg bg-[#004b26]  text-[#eeeeee] hover:bg-[#004b26] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                aria-label="Logout"
+        >
+            <img alt="Logout Icon" src="/icon/LogoutIcon.png" class="w-6 h-6 mr-3"/>
+            <span class="text-sm font-medium">Logout</span>
+        </button>
+    </div>
+</nav>

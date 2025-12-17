@@ -1,0 +1,86 @@
+<div class="min-h-screen p-4 sm:p-6 ">
+    <!-- Breadcrumb -->
+    <app-breadcrumb [path]="breadcrumbPath" [showBack]="true" class="mb-6"></app-breadcrumb>
+
+    <!-- Project List -->
+    <div class="mx-auto bg-[#eeeeee] rounded-2xl shadow-xl p-6 sm:p-8 transform transition-all duration-300 shadow-2xl">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-3xl font-bold text-[#363636]">Project</h2>
+            <button
+                    class="bg-gradient-to-r from-[#00762b] to-[#565656] hover:from-[#006622] hover:to-[#4d4d4d] text-white font-medium py-2 px-6 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#00762b] transform hover:scale-105"
+                    (click)="openCreateProject()"
+                    aria-label="Create new project"
+            >
+                Create New Project
+            </button>
+        </div>
+        <!-- Loading State -->
+        <div *ngIf="isLoading" class="flex justify-center items-center py-12">
+            <div class="spinner w-8 h-8 border-4 border-t-white border-gray-600 rounded-full animate-spin"></div>
+        </div>
+        <!-- Project Table -->
+        <div *ngIf="!isLoading && !errorMessage && projects?.content && projects.content.length > 0"
+             class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm border border-[#004b26] ">
+                <caption class="sr-only">Project List</caption>
+                <thead class="bg-[#004b26] text-[#eeeeee]">
+
+                <tr>
+                    <th class="p-4 font-semibold  border-b border-[#004b26]">Name</th>
+                    <th class="p-4 font-semibold border-b border-[#004b26]">Description</th>
+                    <th class="p-4 font-semibold  border-b border-[#004b26]">Address</th>
+                    <th class="p-4 font-semibold  border-b border-[#004b26]">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let project of projects.content; let i = index"
+                    class="border-t border-[#004b26]  transition-colors duration-150 text-[#363636]">
+                    <td class="p-4  border-b border-[#004b26]">{{ project.name }}</td>
+                    <td class="p-4  border-b border-[#004b26]">{{ project.description }}</td>
+                    <td class="p-4  border-b border-[#004b26]">{{ project.address }}</td>
+                    <td class="p-4 space-x-2 border-b border-[#004b26]">
+                        <!-- View Sites Button -->
+                        <button
+                                class="bg-transparent border-2 border-[#00762b] text-[#00762b] hover:bg-[#00762b] hover:text-white font-medium py-1 px-3 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#00762b] transform hover:scale-105"
+                                (click)="viewSites(project.id)"
+                                aria-label="View Sites"
+                        >
+                            View Sites
+                        </button>
+
+                        <!-- Edit Button -->
+                        <button
+                                class="bg-transparent border-2 border-[#000000] text-[#000000] hover:bg-[#000000] hover:text-white font-medium py-1 px-3 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#565656] transform hover:scale-105"
+                                (click)="openEditProject(project.id)"
+                                aria-label="Edit"
+                        >
+                            Edit
+                        </button>
+
+                        <!-- Delete Button -->
+                        <button
+                                class="bg-transparent border-2 border-red-500 text-red-500 hover:bg-red-500 hover:text-white font-medium py-1 px-3 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-400 transform hover:scale-105"
+                                (click)="openDeleteModal(project.id)"
+                                aria-label="Delete"
+                        >
+                            Delete
+                        </button>
+                    </td>
+
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <app-pagination
+                *ngIf="!isLoading && !errorMessage && projects?.content && projects.content.length > 0"
+                (pageChange)="onPageChange($event)"
+                (pageSizeChange)="onPageSizeChange($event)"
+                [currentPage]="currentPage"
+                [pageSize]="pageSize"
+                [totalPages]="totalPage"
+                class="mt-6"
+        ></app-pagination>
+    </div>
+</div>
